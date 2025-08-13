@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Invitamos - Centro Cristiano de Grecia</title>
+    
+    <!-- Estilos CSS combinados -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+        :root {
+          /* Nueva paleta de colores con tema nocturno */
+          --color-primary: #6A11CB; /* Púrpura oscuro */
+          --color-secondary: #2575FC; /* Azul brillante */
+          --color-accent: #FFC700; /* Amarillo dorado */
+          --color-text: #F5F5F5; /* Blanco para texto principal */
+          --color-background: #0D052F; /* Azul muy oscuro, casi negro */
+          --color-card-bg: rgba(255, 255, 255, 0.1); /* Fondo semitransparente */
+          --color-cta-bg: #E33E89; /* Rosa vibrante para CTA */
+          --color-cta-hover: #C62D71;
+          --color-text-cta: #ffffff;
+          --color-border: #4D416B;
+          --color-section-bg: #1A0D46; /* Púrpura oscuro para las secciones */
+        
+          /* Tipografía */
+          --font-family-base: "Poppins", sans-serif;
+          --font-size-base: 16px;
+          --font-size-lg: 18px;
+          --font-size-xl: 24px;
+          --font-size-2xl: 32px;
+          --font-size-3xl: 48px;
+          --font-size-4xl: 64px;
+        
+          /* Espaciado */
+          --space-8: 8px;
+          --space-16: 16px;
+          --space-24: 24px;
+          --space-32: 32px;
+          --space-40: 40px;
+          --space-64: 64px;
+        
+          /* Sombras y bordes */
+          --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+          --shadow-md: 0 8px 12px rgba(0, 0, 0, 0.15);
+          --border-radius: 12px;
+        }
+        
+        /* Base de la página */
+        body {
+          font-family: var(--font-family-base);
+          margin: 0;
+          padding: 0;
+          background-color: var(--color-background);
+          color: var(--color-text);
+          line-height: 1.6;
+          overflow-x: hidden;
+          position: relative;
+        }
+        
+        /* Contenedor principal */
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: var(--space-40) var(--space-24);
+          position: relative;
+          z-index: 1;
+        }
+        
+        /* Portada (Hero) */
+        .hero-section {
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          padding: var(--space-64) 0;
+          background-color: var(--color-primary);
+          background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+          color: var(--color-text-cta);
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .hero-content {
+          animation: fadeIn 1.5s ease-out;
+        }
+        
+        .hero-image {
+          max-width: 300px;
+          margin-bottom: var(--space-32);
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-md);
+          animation: bounceIn 1s ease-out;
+        }
+        
+        .hero-title {
+          font-size: var(--font-size-4xl);
+          font-weight: bold;
+          margin: 0 0 var(--space-8);
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+          opacity: 0;
+          animation: fadeIn 1s ease-out forwards;
+          animation-delay: 0.5s;
+        }
+        
+        .hero-subtitle {
+          font-size: var(--font-size-xl);
+          font-weight: normal;
+          margin: 0 0 var(--space-32);
+          opacity: 0;
+          animation: fadeIn 1s ease-out forwards;
+          animation-delay: 1s;
+        }
+        
+        /* Contador regresivo */
+        .countdown-container {
+          margin-bottom: var(--space-32);
+        }
+        
+        .countdown-title {
+          font-size: var(--font-size-lg);
+          font-weight: 500;
+          margin-bottom: var(--space-16);
+          text-transform: uppercase;
+          letter-spacing: 2px;
+          opacity: 0;
+          animation: fadeIn 1s ease-out forwards;
+          animation-delay: 1.5s;
+        }
+        
+        .countdown {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: var(--space-16);
+          max-width: 600px;
+          margin: 0 auto;
+        }
+        
+        .countdown-item {
+          background-color: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(5px);
+          padding: var(--space-24);
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+          opacity: 0;
+          animation: slideInUp 0.6s ease-out forwards;
+        }
+        
+        .countdown-item:nth-child(1) { animation-delay: 2s; }
+        .countdown-item:nth-child(2) { animation-delay: 2.2s; }
+        .countdown-item:nth-child(3) { animation-delay: 2.4s; }
+        .countdown-item:nth-child(4) { animation-delay: 2.6s; }
+        
+        .countdown-item:hover {
+          transform: translateY(-5px) scale(1.05);
+        }
+        
+        .countdown-number {
+          display: block;
+          font-size: var(--font-size-3xl);
+          font-weight: bold;
+        }
+        
+        .countdown-label {
+          display: block;
+          font-size: var(--font-size-base);
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+        
+        /* Botón CTA */
+        .cta-button {
+          background-color: var(--color-cta-bg);
+          color: var(--color-text-cta);
+          border: none;
+          padding: var(--space-16) var(--space-32);
+          border-radius: var(--border-radius);
+          font-size: var(--font-size-lg);
+          font-weight: bold;
+          cursor: pointer;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          transition: background-color 0.3s ease, transform 0.3s ease;
+          box-shadow: var(--shadow-sm);
+          opacity: 0;
+          animation: slideInUp 0.6s ease-out forwards;
+          animation-delay: 2.8s;
+        }
+        
+        .cta-button:hover {
+          background-color: var(--color-cta-hover);
+          transform: translateY(-2px);
+        }
+        
+        /* Sección de información del evento */
+        .event-info-section {
+          background-color: var(--color-section-bg);
+          padding: var(--space-64);
+          text-align: center;
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-md);
+          margin: var(--space-40) 0;
+          animation: slideInUp 1s ease-out;
+        }
+
+        .event-info-section .section-title,
+        .event-info-section .event-details-grid,
+        .event-info-section .cta-button {
+            opacity: 0;
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .event-info-section .section-title { animation-delay: 0.1s; }
+        .event-info-section .event-details-grid { animation-delay: 0.3s; }
+        .event-info-section .cta-button { animation-delay: 0.5s; }
+        
+        .section-title {
+          font-size: var(--font-size-2xl);
+          font-weight: bold;
+          margin-bottom: var(--space-40);
+          color: var(--color-accent);
+        }
+        
+        .event-details-grid {
+          display: flex;
+          justify-content: center;
+          gap: var(--space-32);
+          flex-wrap: wrap;
+          margin-bottom: var(--space-40);
+        }
+        
+        .event-detail {
+          display: flex;
+          align-items: center;
+          gap: var(--space-16);
+          text-align: left;
+        }
+        
+        .event-icon {
+          font-size: var(--font-size-xl);
+          background-color: var(--color-accent);
+          padding: var(--space-16);
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-sm);
+        }
+        
+        .event-detail h3 {
+          font-size: var(--font-size-base);
+          font-weight: bold;
+          margin: 0;
+        }
+        
+        .event-detail p {
+          font-size: var(--font-size-base);
+          margin: 0;
+        }
+        
+        .confirmation-link-container {
+          margin-top: var(--space-32);
+          font-size: var(--font-size-base);
+        }
+        
+        /* Estilo para el enlace de confirmación como botón grande */
+        .confirmation-link {
+          background-color: var(--color-cta-bg);
+          color: var(--color-text-cta);
+          text-decoration: none;
+          padding: var(--space-24) var(--space-40);
+          border-radius: var(--border-radius);
+          font-size: var(--font-size-xl);
+          font-weight: bold;
+          transition: background-color 0.3s ease, transform 0.3s ease;
+          display: inline-block; /* Para que el padding y el tamaño funcionen */
+          box-shadow: var(--shadow-md);
+        }
+        
+        .confirmation-link:hover {
+          background-color: var(--color-cta-hover);
+          transform: translateY(-2px);
+        }
+        
+        /* Sección de actividades */
+        .activities-section {
+          background-color: var(--color-section-bg);
+          padding: var(--space-64);
+          text-align: center;
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-md);
+          margin: var(--space-40) 0;
+          animation: slideInUp 1s ease-out;
+        }
+
+        .activities-section .section-title {
+            opacity: 0;
+            animation: slideInUp 0.6s ease-out forwards;
+            animation-delay: 0.1s;
+        }
+
+        .activities-section .activities-grid {
+            opacity: 0;
+            animation: slideInUp 0.6s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        .activities-section .activity-card {
+          background-color: var(--color-card-bg);
+          padding: var(--space-32);
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-sm);
+          cursor: pointer;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+          border: 2px solid var(--color-border);
+          opacity: 0;
+          animation: slideInUp 0.6s ease-out forwards;
+        }
+        
+        .activities-section .activity-card:nth-child(1) { animation-delay: 0.5s; }
+        .activities-section .activity-card:nth-child(2) { animation-delay: 0.6s; }
+        .activities-section .activity-card:nth-child(3) { animation-delay: 0.7s; }
+        .activities-section .activity-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        .activity-card:hover {
+          transform: translateY(-5px);
+          box-shadow: var(--shadow-md);
+          background-color: var(--color-accent);
+        }
+        
+        .activity-icon {
+          font-size: var(--font-size-2xl);
+          margin-bottom: var(--space-16);
+        }
+        
+        .activity-card h3 {
+          font-size: var(--font-size-xl);
+          margin: 0 0 var(--space-8);
+        }
+        
+        .activity-card p {
+          margin: 0;
+          font-size: var(--font-size-base);
+        }
+        
+        .activity-details {
+          margin-top: var(--space-40);
+          background-color: var(--color-card-bg);
+          padding: var(--space-32);
+          border-radius: var(--border-radius);
+          box-shadow: var(--shadow-md);
+        }
+        
+        .costume-section {
+          text-align: center;
+          opacity: 0;
+          animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .costume-section img,
+        .costume-section h3,
+        .costume-section p {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .costume-section img { animation-delay: 0.2s; }
+        .costume-section h3 { animation-delay: 0.4s; }
+        .costume-section p { animation-delay: 0.6s; }
+        
+        .costume-logo {
+          max-width: 150px;
+          margin-bottom: var(--space-24);
+        }
+        
+        .costume-theme {
+          margin-top: var(--space-16);
+          font-style: italic;
+          font-size: var(--font-size-base);
+        }
+        
+        .cta-section {
+          margin-top: var(--space-40);
+          text-align: center;
+          opacity: 0;
+          animation: slideInUp 0.6s ease-out forwards;
+          animation-delay: 0.9s;
+        }
+        
+        .cta-section h3,
+        .cta-section p,
+        .cta-section .confirmation-link-container {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .cta-section h3 { animation-delay: 1.1s; }
+        .cta-section p { animation-delay: 1.3s; }
+        .cta-section .confirmation-link-container { animation-delay: 1.5s; }
+        
+        /* Partículas de fondo */
+        #particles {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 0;
+        }
+        
+        .particle {
+          position: absolute;
+          background-color: rgba(255, 255, 255, 0.8);
+          border-radius: 50%;
+          animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Utilidad para ocultar elementos */
+        .hidden {
+          display: none;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        @keyframes slideInUp {
+          from {
+            opacity: 0;
+            transform: translateY(50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes float {
+          0% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-20px) scale(1.1); }
+          100% { transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes bounceIn {
+          0% { transform: scale(0.3); opacity: 0; }
+          50% { transform: scale(1.1); }
+          75% { transform: scale(0.9); }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Diseño adaptable */
+        @media (max-width: 768px) {
+          .container {
+            padding: var(--space-24) var(--space-16);
+          }
+          .hero-title {
+            font-size: var(--font-size-3xl);
+          }
+          .hero-subtitle {
+            font-size: var(--font-size-base);
+          }
+          .countdown {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .countdown-item {
+            padding: var(--space-16);
+          }
+          .countdown-number {
+            font-size: var(--font-size-2xl);
+          }
+          .event-info-section, .activities-section {
+            padding: var(--space-32) var(--space-24);
+          }
+          .confirmation-link {
+            font-size: var(--font-size-base);
+          }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div id="particles"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Portada -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/82493729-cd0f-42f0-93be-23469522b7e9.png" alt="Centro Cristiano de Grecia" class="hero-image">
+                <h1 class="hero-title">Vigilia De Adolescentes 2025</h1>
+                <h2 class="hero-subtitle">Centro Cristiano de Grecia</h2>
+                
+                <!-- Contador regresivo -->
+                <div class="countdown-container">
+                    <h3 class="countdown-title">¡Faltan:</h3>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Días</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Horas</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">Minutos</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="hero-button" class="cta-button">Ver Detalles</button>
+            </div>
+        </section>
+        
+        <!-- Información del evento -->
+        <section id="event-info" class="event-info-section hidden">
+            <div class="event-info-content">
+                <h2 class="section-title">Detalles del Evento</h2>
+                
+                <div class="event-details-grid">
+                    <div class="event-detail">
+                        <div class="event-icon">📅</div>
+                        <div class="event-text">
+                            <h3>Fecha</h3>
+                            <p>Viernes, 5 de Septiembre de 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="event-detail">
+                        <div class="event-icon">⏰</div>
+                        <div class="event-text">
+                            <h3>Hora</h3>
+                            <p>8:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="event-detail">
+                        <div class="event-icon">📍</div>
+                        <div class="event-text">
+                            <h3>Lugar</h3>
+                            <p>Centro Cristiano de Grecia</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Nuevo detalle de la cuota -->
+                    <div class="event-detail">
+                        <div class="event-icon">💰</div>
+                        <div class="event-text">
+                            <h3>Cuota</h3>
+                            <p>3500 colones</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="activities-button" class="cta-button">Ver Actividades</button>
+            </div>
+        </section>
+        
+        <!-- Actividades -->
+        <section id="activities" class="activities-section hidden">
+            <div class="activities-content">
+                <h2 class="section-title">Actividades de la Noche</h2>
+                <div class="activities-grid">
+                    
+                    <!-- Tarjeta de adoración con guitarra -->
+                    <div class="activity-card" data-activity="adoracion">
+                        <div class="activity-icon">🎸</div>
+                        <h3>Adoración</h3>
+                        <p>Tiempo de música y oración</p>
+                    </div>
+                    
+                    <!-- Tarjeta de dinámicas con juegos -->
+                    <div class="activity-card" data-activity="dinamicas">
+                        <div class="activity-icon">🎮</div>
+                        <h3>Dinámicas y Juegos</h3>
+                        <p>Actividades interactivas y diversión</p>
+                    </div>
+                    
+                    <!-- Tarjeta de disfraces con nuevo emoji -->
+                    <div class="activity-card" data-activity="disfraces">
+                        <div class="activity-icon">🎭</div>
+                        <h3>Disfraces temáticos</h3>
+                        <p>Concurso de disfraces</p>
+                    </div>
+                    
+                    <!-- Tarjeta de refrigerio con nuevo emoji -->
+                    <div class="activity-card" data-activity="refrigerio">
+                        <div class="activity-icon">🍕</div>
+                        <h3>Refrigerio especial</h3>
+                        <p>Compartir de alimentos especiales</p>
+                    </div>
+                </div>
+                
+                <!-- Detalles especiales de disfraces -->
+                <div class="activity-details hidden" id="disfraces-detail">
+                    <div class="costume-section">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/e213cf5c-dbb8-4bcb-a3f9-5df01b61dd90.png" alt="Logo Paloma Azul" class="costume-logo">
+                        <h3>¡Ven Disfrazado!</h3>
+                        <p>Te invitamos a participar con disfraces temáticos. ¡Será una noche especial llena de creatividad y diversión!</p>
+                        <div class="costume-theme">
+                            <p>Tema: <strong>Celebración de Fe</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-section">
+                    <h3>¡Te esperamos!</h3>
+                    <p>Será una noche inolvidable de comunión y celebración</p>
+                    <!-- Enlace de confirmación al final -->
+                    <div class="confirmation-link-container">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSciAdj2KzCUX4B9MjkFClw11o_6XG_9nbN5Pjy8IK8bWXjxgA/viewform?usp=header" target="_blank" class="confirmation-link">
+                            ¡Confirma tu asistencia!
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Scripts JS combinados -->
+    <script>
+        // Variables globales
+        let countdownInterval;
+        const targetDate = new Date('2025-09-05T20:00:00').getTime();
+        
+        // Función principal de inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎉 Inicializando aplicación...');
+            
+            // Inicializar componentes
+            initParticles();
+            initCountdown();
+            initButtons();
+            
+            console.log('✅ Aplicación inicializada');
+        });
+        
+        // Inicializar todos los botones
+        function initButtons() {
+            console.log('🔧 Configurando botones...');
+            
+            // Botón principal del hero
+            const heroButton = document.getElementById('hero-button');
+            if (heroButton) {
+                heroButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('🎯 Clic en botón héroe - mostrando información del evento');
+                    showEventInfo();
+                });
+                console.log('✅ Botón héroe configurado');
+            } else {
+                console.error('❌ Botón héroe no encontrado');
+            }
+            
+            // Botón de actividades
+            const activitiesButton = document.getElementById('activities-button');
+            if (activitiesButton) {
+                activitiesButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('🎯 Clic en botón actividades');
+                    showActivities();
+                });
+                console.log('✅ Botón actividades configurado');
+            } else {
+                console.warn('⚠️ Botón actividades no encontrado (se configurará cuando sea visible)');
+            }
+            
+            // Tarjetas de actividades - usar delegación de eventos
+            document.addEventListener('click', function(e) {
+                const activityCard = e.target.closest('.activity-card');
+                if (activityCard) {
+                    const activity = activityCard.getAttribute('data-activity');
+                    console.log(`🎯 Clic en actividad: ${activity}`);
+                    handleActivityClick(activity, activityCard);
+                }
+            });
+            
+            console.log('✅ Event listeners configurados');
+        }
+        
+        // Crear partículas animadas
+        function initParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) {
+                console.warn('⚠️ Contenedor de partículas no encontrado');
+                return;
+            }
+            
+            const particleCount = window.innerWidth < 768 ? 30 : 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                createParticle(particlesContainer);
+            }
+            
+            console.log(`✨ ${particleCount} partículas creadas`);
+        }
+        
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Posición aleatoria
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            
+            // Propiedades aleatorias
+            const size = Math.random() * 4 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.opacity = Math.random() * 0.9 + 0.3;
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            
+            container.appendChild(particle);
+        }
+        
+        // Inicializar contador regresivo
+        function initCountdown() {
+            if (!document.getElementById('days')) {
+                console.warn('⚠️ Elementos del contador no encontrados');
+                return;
+            }
+            
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+            console.log('⏰ Contador iniciado');
+        }
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            const elements = {
+                days: document.getElementById('days'),
+                hours: document.getElementById('hours'),
+                minutes: document.getElementById('minutes'),
+                seconds: document.getElementById('seconds')
+            };
+            
+            // Verificar que todos los elementos existen
+            if (!elements.days || !elements.hours || !elements.minutes || !elements.seconds) {
+                console.warn('⚠️ Algunos elementos del contador no encontrados');
+                return;
+            }
+            
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                const countdownContainer = document.getElementById('countdown');
+                if (countdownContainer) {
+                    countdownContainer.innerHTML = '<div class="countdown-item"><span class="countdown-number">¡Llegó!</span><span class="countdown-label">El día</span></div>';
+                }
+                return;
+            }
+            
+            const time = {
+                days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+                hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+                minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+                seconds: Math.floor((distance % (1000 * 60)) / 1000)
+            };
+            
+            elements.days.textContent = String(time.days).padStart(2, '0');
+            elements.hours.textContent = String(time.hours).padStart(2, '0');
+            elements.minutes.textContent = String(time.minutes).padStart(2, '0');
+            elements.seconds.textContent = String(time.seconds).padStart(2, '0');
+        }
+        
+        // Mostrar la sección de información del evento
+        function showEventInfo() {
+            const heroSection = document.getElementById('hero');
+            const eventInfoSection = document.getElementById('event-info');
+            
+            if (heroSection && eventInfoSection) {
+                heroSection.classList.add('hidden');
+                eventInfoSection.classList.remove('hidden');
+                console.log('👁️ Mostrando info del evento');
+            } else {
+                console.error('❌ No se pueden encontrar las secciones hero o event-info');
+            }
+        }
+        
+        // Mostrar la sección de actividades
+        function showActivities() {
+            const eventInfoSection = document.getElementById('event-info');
+            const activitiesSection = document.getElementById('activities');
+            
+            if (eventInfoSection && activitiesSection) {
+                eventInfoSection.classList.add('hidden');
+                activitiesSection.classList.remove('hidden');
+                console.log('👁️ Mostrando actividades');
+            } else {
+                console.error('❌ No se pueden encontrar las secciones event-info o activities');
+            }
+        }
+        
+        // Manejar clics en tarjetas de actividad
+        function handleActivityClick(activity, card) {
+            const detailsContainer = document.getElementById(`${activity}-detail`);
+            
+            if (detailsContainer) {
+                // Toggle la visibilidad del detalle
+                detailsContainer.classList.toggle('hidden');
+            } else {
+                console.log(`ℹ️ No hay detalle especial para la actividad: ${activity}`);
+            }
+        }
+        
+        
+        // Función de depuración para verificar el estado de la aplicación
+        function debug() {
+            console.log('--- Estado de la Aplicación ---');
+            console.log('Secciones en la pantalla:');
+            console.log('- Hero:', !document.getElementById('hero').classList.contains('hidden'));
+            console.log('- Event Info:', !document.getElementById('event-info').classList.contains('hidden'));
+            console.log('- Activities:', !document.getElementById('activities').classList.contains('hidden'));
+            console.log('------------------------------');
+        }
+        
+        // Ejecutar debug después de la carga
+        setTimeout(debug, 1500);
+    </script>
+</body>
+</html>
